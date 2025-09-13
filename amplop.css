@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column; /* footer di bawah */
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffb3d9, #ff99cc);
+  font-family: Arial, sans-serif;
+}
+
+main {
+  flex: 1; /* area main fleksibel, footer di bawah */
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.25));
+  overflow: hidden;
+}
+.envelope.open {
+  overflow: visible;
+}
+
+.pocket {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border: 2px solid #d63384;
+  border-radius: 12px;
+}
+.flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #d63384, #bf2b70);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  transform-origin: top center;
+  transition: transform 0.9s ease;
+  z-index: 3;
+}
+.letter {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 85%;
+  background: #fff7fb;
+  border: 2px solid #ffd2e7;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transform: translateY(60%);
+  transition: transform 1s ease;
+  z-index: 5;
+}
+.letter * {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+.envelope.open .letter {
+  transform: translateY(-40%);
+}
+.envelope.open .letter * {
+  opacity: 1;
+}
+
+.hint {
+  position: absolute;
+  bottom: -25px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #5b0b33;
+}
+
+.love-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.love-background span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 24px;
+  color: #ff4d6d;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  padding: 10px 0;
+  margin-top: 20px;
+}
